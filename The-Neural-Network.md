@@ -5,12 +5,13 @@ At the core of NEAT and many machine learning algorithms lies the Neural Network
 An example of creating a Neural network in code is as simple as follows:
 
     NeuralNetwork network;
-    network.loadFromFile("dir_to_charzar_file.charzar");
+    network.loadFromFile("directory_to_charzar_file.charzar");
 
 This will create a Neural network object and construct the proper structure that is provided by the previosly defined Genome. In order to run the function with some inputs the following must be performed:
 
     //Lets assume that the genome specifies two input nodes.
     //Remember that all input values must be normalized between 0 and 1.
+    
     std::vector<double> inputValues {0.4,0.5};
     network.setInputs(inputValues);
 
@@ -19,6 +20,7 @@ To run the network and get the least mean squared error from a target value:
     //multithreading can be specified by passing the number of
     //worker threads as an argument to this function.
     network.runForward();
+    
     //Assume the Genome specifies five output nodes.
     std::vector<double> training {0.1,0.2,0.3,0.4,0.5};
     double error = network.getLMSError();
@@ -27,6 +29,7 @@ And finally perhaps the most important step is the backpropagation algorithm:
 
     //This parameter describes the learning rate of the back propagation.
     network.gradientDecent(0.01);
+    
     //Always remember to run the network after optimizing in order to update the outputs.
     network.runForward();
 
