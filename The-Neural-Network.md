@@ -1,0 +1,46 @@
+# The Neural Network object
+
+At the core of NEAT and many machine learning algorithms lies the Neural Network. This is a powerful tool that can take any arbitrary inputs and through a learning process map these inputs to arbirtrary outputs. The model is made up from a collection of "Neurons" called nodes. In this project the Neural network object was made to be as dynamic as possible. The Neural network is fed in a [Genome object](https://github.com/pieisbetterthancake/NEAT/wiki/The-Genome) that specifies the topology and structure of the network. This includes the information about: the number of input nodes, the number of hidden layers and how many hidden nodes are in each hidden layer, the number of output nodes, the number of biases and where they are connected, along with how the nodes themselves are connected. The class itself is made to be as dynamic as possible and will allow the programmer to model any structure as long as it has inputs and outputs.
+
+An example of creating a Neural network in code is as simple as follows:
+
+    NeuralNetwork network;
+    network.loadFromFile("dir_to_charzar_file.charzar");
+
+This will create a Neural network object and construct the proper structure that is provided by the previosly defined Genome. In order to run the function with some inputs the following must be performed:
+
+    //Lets assume that the genome specifies two input nodes.
+    //Remember that all input values must be normalized between 0 and 1.
+    std::vector<double> inputValues {0.4,0.5};
+    network.setInputs(inputValues);
+
+To run the network and get the least mean squared error from a target value:
+
+    //multithreading can be specified by passing the number of
+    //worker threads as an argument to this function.
+    network.runForward();
+    //Assume the Genome specifies five output nodes.
+    std::vector<double> training {0.1,0.2,0.3,0.4,0.5};
+    double error = network.getLMSError();
+
+And finally perhaps the most important step is the backpropagation algorithm:
+
+    //This parameter describes the learning rate of the back propagation.
+    network.gradientDecent(0.01);
+    //Always remember to run the network after optimizing in order to update the outputs.
+    network.runForward();
+
+If the error after this previous step is compared to the original error it will be smaller and as this is repeated the error will continue to minimize. In order to differentiate this from a typical Neural network additional functionality has been added. Particularly this network has the capability to undergo mutations to its topology. mutations allow for the evolutionary aspect of NEAT to be taken advantage of and allow for the structure of the network to change. When a mutation is added to the neural network both the networks structure and the Genome that serves as its instructions are updated accordingly. This object allows for the mutation of weights, nodes, and biases. The only types of mutation allowed for is additions to the network's structure as it will be evolved from minimal structure to the needed topology. When a programmer intends to add a weight or node the nodes that it is in between must be specified. In addition, when a node is being added, there must always be an existing connection already between those nodes. Bias mutations are far simpler and only require the node they are being connected to as an input.
+
+In code, a weight mutation looks as follows:
+
+    //The Neural Network labels the nodes as described in the Genome.
+    network.mutateAddWeight(0,1);
+
+Nodes and Biases are just as simple:
+
+   network.mutateAddNode(0,1);
+   network.mutateAddBias(1);
+
+These changes will add random values to the weights associated and will alter the topology of the network. Before training this will likely decrease the overall fitness of the network but could over time prove to be a useful addition.
+
