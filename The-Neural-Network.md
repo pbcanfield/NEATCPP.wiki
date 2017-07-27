@@ -41,9 +41,9 @@ In code, a weight mutation looks as follows:
     network.mutateAddWeight(0,1);
 
 Nodes and Biases are just as simple:
-
-   network.mutateAddNode(0,1);
-   network.mutateAddBias(1);
+   
+    network.mutateAddNode(0,1);
+    network.mutateAddBias(1);
 
 These changes will add random values to the weights associated and will alter the topology of the network. Before training this will likely decrease the overall fitness of the network but could over time prove to be a useful addition.
 
