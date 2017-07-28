@@ -1,4 +1,4 @@
-# Bias structure documentation.
+# Bias structure documentation
 
 | Type         | Name       | Function                               |
 |--------------|------------|----------------------------------------|
@@ -6,7 +6,7 @@
 | unsigned int | node       | Specifies the node it is connected to. |
 | unsigned int | generation | Specifies when this bias developed.    |
 
-# Bias example and explanation.
+# Bias example and explanation
 
 The Bias is a structure that stores the information about what node a bias is connected to, what generation it belongs to, and what its current value is. It is useful when using a neural network as it allows the sigmoid activation function to be shifted up or down which allows a neural network to be able to classify different and more diverse types of data.
 
