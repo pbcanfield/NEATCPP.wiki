@@ -1,4 +1,27 @@
-# The Neural Network object
+# Neural Network class documentation
+
+| Return Value        | member function  | parameters                 | function                                                                                                                          |
+|---------------------|------------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| none                | NerualNetwork    | none                       | Default constructor; creates empty neural network.                                                                                |
+| none                | NerualNetwork    | std::string                | Generates a neural network that is based on a saved Genome.                                                                       |
+| none                | NeuralNetwork    | Genome                     | Generates a neural network based on a Genome in memory.                                                                           |
+| none                | ~NeuralNetwork   | none                       | Cleans up after neural network object                                                                                             |
+| void                | updateStructure  | none                       | Updates the structure of the neural network based  on the Genome stored in the neural network.                                    |
+| void                | mutateAddWeight  | unsigned int, unsigned int | Adds a weight into a neural network between  two node ID's that are specified.                                                    |
+| void                | mutateAddNode    | unsigned int, unsigned int | Deletes previously existing connection and inserts two connections and a node between two node ID's that are specified.           |
+| void                | mutateAddBias    | unsigned int               | Adds a bias to a node based on the node ID specified.                                                                             |
+| void                | setInputs        | std::vector<double>        | Sets the values in the neural network input nodes to the  values in the vector.                                                   |
+| void                | setTraining      | std::vector<double>        | Sets the internal training/correct values that the network is optimizing for.                                                     |
+| void                | runForward       | none                       | Runs forward propagation.                                                                                                         |
+| void                | runForward       | unsigned int               | Runs forward propagation on a specified number of worker threads.                                                                 |
+| void                | gradientDecent   | double                     | Runs gradient decent to optimize weights based on a specified learning rate.                                                      |
+| double              | getLMSError      | none                       | Gets the least mean squared error based on the training values in the neural network.                                             |
+| void                | saveNetwork      | std::string                | Updates then saves the neural network to a Genome at the directory specified.                                                     |
+| void                | loadFromFile     | std::string                | Loads a Genome from a directory then updates the network structure based on the Genome.                                           |
+| std::vector<double> | getNetworkOutput | none                       | Returns a vector that holds the current raw network output.                                                                       |
+| void                | visualize        | unsigned int, unsigned int | Uses the SFML library to create a visualization of the neural network; takes an x and y size for the window of the visualization. |
+
+# The Neural Network object example and explanation
 
 At the core of NEAT and many machine learning algorithms lies the Neural Network. This is a powerful tool that can take any arbitrary inputs and through a learning process map these inputs to arbirtrary outputs. The model is made up from a collection of "Neurons" called nodes. In this project the Neural network object was made to be as dynamic as possible. The Neural network is fed in a [Genome object](https://github.com/pieisbetterthancake/NEAT/wiki/The-Genome) that specifies the topology and structure of the network. This includes the information about: the number of input nodes, the number of hidden layers and how many hidden nodes are in each hidden layer, the number of output nodes, the number of biases and where they are connected, along with how the nodes themselves are connected. The class itself is made to be as dynamic as possible and will allow the programmer to model any structure as long as it has inputs and outputs.
 
