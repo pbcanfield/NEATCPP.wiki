@@ -1,4 +1,35 @@
-# The Genome object
+# The Genome class documentation
+
+| Return type               | Member function           | Parameters                 | Function                                                                                       |
+|---------------------------|---------------------------|----------------------------|------------------------------------------------------------------------------------------------|
+| none                      | Genome                    | none                       | Default constructor, creates a empty genome.                                                   |
+| none                      | Genome                    | unsigned int, unsigned int | Creates a Genome that is fully connected between only output and input nodes.                  |
+| none                      | Genome                    | std::string                | Loads a genome from a specified .charzar file.                                                 |
+| void                      | addGenene                 | Gene                       | Adds a gene into the genome. The gene specifies the connections between nodes.                 |
+| void                      | addBias                   | Bias                       | Adds a bias into Genome. The Bias specifies what node it is connected to.                      |
+| void                      | setInput                  | unsigned int               | Sets the number of Input nodes in the genome.                                                  |
+| void                      | setHidden                 | std::vector<unsigned int>  | Sets the number of hidden layers and the number of hidden nodes in those layers in the genome. |
+| void                      | setOutput                 | unsigned int               | Sets the number of output nodes in the genome.                                                 |
+| void                      | updateConnectionStructure | unsigned int               | Updates the Node Ids, stored in genes and biases, after a node addition mutation is made.      |
+| void                      | removeConnection          | unsigned int, unsigned int | Removes a gene from the genome based on the node ID's it is between.                           |
+| void                      | addInput                  | none                       | Adds an input node to the genome.                                                              |
+| void                      | addHidden                 | unsigned int               | Adds a hidden node to a spcified layer ID to the genome.                                       |
+| void                      | insertHidden              | unsigned int               | Inserts a hidden layer with one node in it to a specified layer ID to the genome.              |
+| void                      | addOutput                 | none                       | Adds an output node to the genome                                                              |
+| void                      | saveGenome                | std::string                | Saves the genome to a binary charzar file at the specified directory.                          |
+| void                      | loadFromFile              | std::string                | Loads a genome from the specified directory into the genome.                                   |
+| void                      | copyIntoGenome            | Genome &                   | Copies a genome from memory into this genome.                                                  |
+| std::vector<Gene>         | getGenes                  | none                       | Returns the entire vector of genes in the genome.                                              |
+| std::vector<Bias>         | getBiasVector             | none                       | Returns the entire vector of biases in the genome.                                             |
+| Gene &                    | getGene                   | unsigned int               | Returns a reference to a gene at a position in the genome.                                     |
+| Bias &                    | getBias                   | unsigned int               | Returns a reference to a bias at a position in the genome.                                     |
+| unsigned int              | getGenomeSize             | none                       | Returns the size of the gene vector.                                                           |
+| unsigned int              | getBiasSize               | none                       | returns the size of the bias vector.                                                           |
+| unsigned int              | getInput                  | none                       | Return the number of output nodes.                                                             |
+| std::vector<unsigned int> | getHidden                 | none                       | Return a vector containing the number of hidden nodes in each hidden layer.                    |
+| unsigned int              | getOutput                 | none                       | Return the number of output nodes.                                                             |
+
+# The Genome object example and explanation
 
 The Genome is an object that provides information about the structure of the network and what its current weights and biases are. The Genome mainly contains information about: the number and structure of the nodes in a neural network, the connections between particular nodes and the values of these connections, the generation that these connections belong to, the biases in the neural network, and the generation these biases belong to.
 
