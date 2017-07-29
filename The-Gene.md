@@ -16,8 +16,16 @@ An example of how to create a Gene and manipulate its values in code:
 ```C++
 //Create a Gene struct without manipulating any of its internal values.
 Gene myGene;
+
+//Specify the first node ID.
 myGene.inID = 0;
+
+//Specify the second node ID.
 myGene.outID = 1;
+
+//Specify the weight value of this connection.
 myGene.weight = 0.75;
+
+//Specify which generation it belongs to.
 myGene.generation = 0;
 ```
