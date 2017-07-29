@@ -19,7 +19,7 @@
 | void                      | saveGenome                | std::string                | Saves the genome to a binary charzar file at the specified directory.                          |
 | void                      | loadFromFile              | std::string                | Loads a genome from the specified directory into the genome.                                   |
 | void                      | copyIntoGenome            | Genome &                   | Copies a genome from memory into this genome.                                                  |
-| std::vector<Gene>         | getGenes                  | none                       | Returns the entire vector of genes in the genome.                                              |
+| std::vector<Gene>         | getGeneVector             | none                       | Returns the entire vector of genes in the genome.                                              |
 | std::vector<Bias>         | getBiasVector             | none                       | Returns the entire vector of biases in the genome.                                             |
 | Gene &                    | getGene                   | unsigned int               | Returns a reference to a gene at a position in the genome.                                     |
 | Bias &                    | getBias                   | unsigned int               | Returns a reference to a bias at a position in the genome.                                     |
