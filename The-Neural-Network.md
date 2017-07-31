@@ -19,7 +19,7 @@
 | void                | saveNetwork      | std::string                | Updates then saves the neural network to a Genome at the directory specified.                                                     |
 | void                | loadFromFile     | std::string                | Loads a Genome from a directory then updates the network structure based on the Genome.                                           |
 | std::vector<double> | getNetworkOutput | none                       | Returns a vector that holds the current raw network output.                                                                       |
-| void                | visualize        | unsigned int, unsigned int | Uses the SFML library to create a visualization of the neural network; takes an x and y size for the window of the visualization. |
+| void                | visualize        | unsigned int, unsigned int,unsigned int=5 | Uses the SFML library to create a visualization of the neural network; takes an x and y size for the window of the visualization as well as an optional argument for an approximation of when the network will update its visualization. |
 
 # The Neural Network object example and explanation
 
